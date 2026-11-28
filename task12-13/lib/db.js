@@ -2,7 +2,8 @@ import Database from 'better-sqlite3';
 import path from 'path';
 
 // Создаем подключение к базе данных в корне проекта
-const db = new Database(path.join(process.cwd(), 'data.db'));
+const dbPath = process.env.NODE_ENV === 'production' ? '/tmp/data.db' : path.join(process.cwd(), 'data.db');
+const db = new Database(dbPath);
 
 // Создаем таблицы
 db.exec(`
